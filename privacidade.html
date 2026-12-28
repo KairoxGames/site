@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacidade: Caropa Truco Pro</title>
+<meta name="description" content="Quais dados a conta do Caropa Truco Pro guarda, para quê e como apagar.">
+<meta name="theme-color" content="#3a2747">
+<link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="texto-topo"><div class="miolo">
+<a href="index.html"><img src="img/logo.webp" width="120" alt="Caropa Truco Pro, voltar para o início"></a>
+<h1>Privacidade</h1>
+<p>O que a sua conta guarda, para que serve e como pedir para apagar. Atualizado em 28 de dezembro de 2026.</p>
+</div></header>
+<main class="folha"><div class="miolo">
+<h2>O que guardamos</h2>
+<ul>
+<li>O que você preenche ao criar a conta: nome no jogo, e-mail, data de nascimento e, se quiser, telefone.</li>
+<li>A sua senha, embaralhada pelo serviço de contas. Nem nós conseguimos ler.</li>
+<li>O que você faz no jogo: partidas, vitórias, XP, moedas, itens, conquistas, amigos, clã e quando esteve online.</li>
+<li>Advertências e banimentos, com o motivo.</li>
+<li>Registros técnicos de acesso, como o endereço de internet (IP) e o horário, que os serviços de contas e de hospedagem anotam para funcionar e evitar abuso.</li>
+</ul>
+<p>O jogo não guarda as conversas do chat. Durante uma partida, elas passam pelo servidor para chegar aos outros jogadores.</p>
+<h2>Para que serve</h2>
+<ul>
+<li>O e-mail e a senha identificam a sua conta.</li>
+<li>A data de nascimento confirma que você tem 18 anos ou mais.</li>
+<li>O telefone, se você informar, ajuda a confirmar que a conta é sua.</li>
+<li>Os dados do jogo fazem funcionar o ranking, os clãs, a loja e a moderação.</li>
+</ul>
+<p>Usamos o e-mail, o telefone e a data de nascimento porque você autoriza ao criar a conta. Não vendemos dados, e o jogo não tem anúncios.</p>
+<h2>O que os outros veem</h2>
+<p>Seu nome no jogo, personagem, nível, vitórias, conquistas, clã, cargo e se você está online. E-mail, telefone e data de nascimento não aparecem para outros jogadores.</p>
+<h2>Onde ficam</h2>
+<p>As contas ficam no Supabase, em São Paulo. As partidas passam por um servidor da Amazon nos Estados Unidos. Esta página e os downloads ficam no GitHub, e o trailer é do YouTube, que só é carregado quando você aperta o play. Cada um desses serviços tem a própria política.</p>
+<h2>Seus direitos</h2>
+<p>Pela Lei Geral de Proteção de Dados, você pode pedir para ver, corrigir ou apagar os seus dados, e pode voltar atrás na autorização. Os dados ficam guardados enquanto a conta existir. Ao apagar a conta, você perde o progresso, as moedas e os itens.</p>
+<p id="contato">Para pedir, fale com um administrador dentro do jogo.</p>
+<h2>Idade mínima</h2>
+<p>As contas são para quem tem 18 anos ou mais. Se soubermos que uma conta é de alguém mais novo, ela será apagada.</p>
+</div></main>
+<footer><div class="miolo"><span>Caropa Truco Pro. Feito com carinho por Kairox.</span><nav><a href="index.html">Início</a><a href="novidades.html">Novidades</a><a href="privacidade.html">Privacidade</a></nav></div></footer>
+<script>
+// Cole aqui o e-mail de contato para pedidos sobre dados. Vazio = a página manda falar com um administrador no jogo.
+const CONTATO = "";
+if (CONTATO) {
+  const a = document.createElement("a");
+  a.href = "mailto:" + CONTATO; a.textContent = CONTATO;
+  document.getElementById("contato").replaceChildren("Para pedir, escreva para ", a, ".");
+}
+</script>
+</body>
+</html>

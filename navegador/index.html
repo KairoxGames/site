@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Caropa Truco Pro</title>
+<meta name="description" content="Jogue o Caropa Truco Pro direto no navegador.">
+<meta name="theme-color" content="#1c0f09">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Caropa">
+
+<style>
+html,body{margin:0;height:100%;background:#1c0f09;color:#f7e0ad;font-family:system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#canvas{display:block}
+#canvas:focus{outline:none}
+#abrindo{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#1c0f09}
+#abrindo h1{margin:0;font-size:28px;color:#ffd24a}
+#abrindo p{margin:0;max-width:34em;line-height:1.45}
+#abrindo progress{width:min(320px,70vw);height:14px;accent-color:#ffd24a}
+#dica:empty{display:none}
+#vire{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:22px;background:#1c0f09}
+@media (orientation:portrait) and (pointer:coarse){#vire{display:flex}}
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="abrindo" role="status">
+<h1>Caropa Truco Pro</h1>
+<p id="recado">Baixando o jogo. Na primeira vez são uns 110 MB: use o Wi-Fi.</p>
+<progress id="barra"></progress>
+<p id="dica"></p>
+</div>
+<div id="vire">Vire o celular de lado para jogar</div>
+<script src="index.js"></script>
+<script>
+const CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":76984764,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const abrindo = document.getElementById('abrindo'), recado = document.getElementById('recado'), barra = document.getElementById('barra');
+const iphone = /iPhone|iPod/.test(navigator.userAgent), instalado = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+if (iphone && !instalado) document.getElementById('dica').textContent = 'Para jogar em tela cheia: no Safari, toque em Compartilhar e em Adicionar à Tela de Início.';
+function falhou(erro) {
+  console.error(erro);
+  barra.remove();
+  recado.textContent = 'O jogo não abriu neste navegador. Feche as outras abas, atualize o sistema e tente de novo.';
+}
+const faltam = Engine.getMissingFeatures({ threads: false });
+if (faltam.length) falhou(faltam.join(', '));
+else new Engine(CONFIG).startGame({
+  onProgress(feito, total) {
+    if (!(feito > 0 && total > 0)) return;
+    barra.max = total; barra.value = feito;
+    if (feito >= total) recado.textContent = 'Abrindo o jogo...';
+  },
+}).then(() => abrindo.remove(), falhou);
+// Fora do iPhone, o primeiro toque já deixa em tela cheia e deitado.
+if (!iphone && matchMedia('(pointer:coarse)').matches) document.addEventListener('touchend', () => {
+  const ir = document.documentElement.requestFullscreen;
+  if (ir) ir.call(document.documentElement).then(() => screen.orientation.lock('landscape')).catch(() => {});
+}, { once: true, capture: true });
+</script>
+</body>
+</html>
+
